@@ -1,0 +1,69 @@
+/**
+ * Modal Dialog
+ */
+@layer design-system.components {
+  .mx-modal-dialog {
+    padding-block: var(--content-min-spacing, var(--spacing-s))
+      var(--content-min-spacing, var(--spacing-s));
+    padding-inline: var(--content-min-spacing, var(--spacing-s));
+
+    &.mx-width--narrow {
+      & dialog[open] {
+        inline-size: 40vi;
+      }
+    }
+
+    &.mx-width--wide {
+      & dialog[open] {
+        inline-size: 80vi;
+      }
+    }
+
+    &.mx-width--full {
+      & dialog[open] {
+        inline-size: 100vi;
+      }
+    }
+
+    & dialog[open] {
+      margin-inline: auto;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      inline-size: fit-content;
+      min-inline-size: 40vi;
+      padding: var(--spacing-s);
+      border: var(--line-width, 2px) solid var(--line-colour, currentcolor);
+      border-radius: var(--border-radius);
+    }
+
+    @media (--medium-down) {
+      & dialog[open] {
+        inline-size: 95vi !important;
+      }
+    }
+
+    & .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--gap-s);
+
+      & .mx-button {
+        flex-shrink: 0;
+
+        &:only-child {
+          margin-inline-start: auto;
+        }
+      }
+    }
+
+    /* Content styling, for submission only */
+    & p {
+      margin-block-end: var(--spacing-xxs);
+    }
+  }
+
+  body:has(.mx-modal-dialog dialog[open]) {
+    overflow: hidden;
+  }
+}
