@@ -1,0 +1,23 @@
+{% set classes = [
+  'mx-modal-dialog'
+] %}
+{% set width = width ? "mx-width--"~width : null %}
+{% if width is not empty %}
+  {% set classes = classes|merge([width]) %}
+{% endif %}
+{% set attributes = (attributes ?? create_attribute()).addClass(classes) %}
+
+<mx-modal-dialog{{ attributes }}>
+  <dialog
+    {% if isOpen == true %} open{% endif %}
+  >
+    <div class="header mx-margin--bottom-s">
+      {{ title }}
+      <button class="mx-modal-dialog__close mx-button mx-button--icon-only" type="button">
+        <span class="sr-only">close modal</span>
+        <span class="mx-icon mx-icon--close" aria-hidden="true"></span>
+      </button>
+    </div>
+    {{ content }}
+  </dialog>
+</mx-modal-dialog>
